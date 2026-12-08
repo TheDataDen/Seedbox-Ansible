@@ -1088,6 +1088,7 @@ services:
 {% endif %}
     volumes:
       - ./romarr/config:/config
+      - ./romarr/dats:/dats
       - /shares:/data
 {% if not containers.pia_vpn %}
     ports:
