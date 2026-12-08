@@ -1080,7 +1080,8 @@ services:
     environment:
       - PUID={{ puid }}
       - PGID={{ pgid }}
-      - UMASK={{ umask }}
+      # ROMarr requires 3-4 digits; YAML reads an unquoted 000 as the integer 0
+      - UMASK={{ '%03d' | format(umask | int) }}
       - TZ={{ timezone }}
     volumes:
       - ./romarr/config:/config
