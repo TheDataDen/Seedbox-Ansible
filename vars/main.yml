@@ -226,6 +226,8 @@ kapowarr:
 romarr:
   port: 6868
   disable_autoupdate: false
+  ai_enabled: false
+  chat_openai_urls: []
 
 qbittorrent:
   port: 8081

@@ -529,6 +529,8 @@ Make sure to replace all instances of `REPLACEME` with the appropriate values.
 | -------------------- | -------- | ------------------------------------------------ |
 | `port`               | Yes      | The port that ROMarr's webUI will be running on. |
 | `disable_autoupdate` | Yes      | Disables watchtower for this container.          |
+| `ai_enabled`         | No       | Enables ROMarr's AI chat. Defaults to `false`. |
+| `chat_openai_urls`   | No       | List of OpenAI-compatible base URLs ROMarr may use for chat. Only used when `ai_enabled` is `true`. Joined with commas into `ROMARR_CHAT_OPENAI_URLS`. |
 
 #### qbittorrent
 

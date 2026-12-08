@@ -1083,6 +1083,9 @@ services:
       # ROMarr requires 3-4 digits; YAML reads an unquoted 000 as the integer 0
       - UMASK={{ '%03d' | format(umask | int) }}
       - TZ={{ timezone }}
+{% if romarr.ai_enabled | default(false) and romarr.chat_openai_urls | default([]) | length > 0 %}
+      - ROMARR_CHAT_OPENAI_URLS={{ romarr.chat_openai_urls | join(',') }}
+{% endif %}
     volumes:
       - ./romarr/config:/config
       - /shares:/data
