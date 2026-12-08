@@ -39,6 +39,7 @@ containers:
   bookbounty: false
   bazarr: true
   kapowarr: false
+  romarr: false
   qbittorrent: true
   qbittorrent_managetorrents: false
   qbittorrent_porthelper: true
@@ -220,6 +221,10 @@ bazarr:
 
 kapowarr:
   port: 5656
+  disable_autoupdate: false
+
+romarr:
+  port: 6868
   disable_autoupdate: false
 
 qbittorrent:

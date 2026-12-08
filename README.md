@@ -40,6 +40,7 @@ This is an Ansible playbook designed to setup a fresh Ubuntu Virual Machine runn
       - [bookbounty](#bookbounty)
       - [bazarr](#bazarr)
       - [kapowarr](#kapowarr)
+      - [romarr](#romarr)
       - [qbittorrent](#qbittorrent)
       - [qbittorrent\_porthelper](#qbittorrent_porthelper)
       - [qbittorrent\_managetorrents](#qbittorrent_managetorrents)
@@ -315,6 +316,7 @@ Make sure to replace all instances of `REPLACEME` with the appropriate values.
 | `bookbounty`                 | No       | Enable/Disable the Bookbounty container.                 |
 | `bazarr`                     | No       | Enable/Disable the Bazarr container.                     |
 | `kapowarr`                   | No       | Enable/Disable the Kapowarr container.                   |
+| `romarr`                     | No       | Enable/Disable the ROMarr container.                     |
 | `qbittorrent`                | No       | Enable/Disable the qBittorrent container.                |
 | `qbittorrent_managetorrents` | No       | Enable/Disable the qBittorrent manageTorrents container. |
 | `sabnzbd`                    | No       | Enable/Disable the SABnzbd container.                    |
@@ -521,6 +523,13 @@ Make sure to replace all instances of `REPLACEME` with the appropriate values.
 | `port`               | Yes      | The port that Kapowarr's webUI will be running on. |
 | `disable_autoupdate` | Yes      | Disables watchtower for this container.            |
 
+#### romarr
+
+| Variable Name        | Required | Description                                      |
+| -------------------- | -------- | ------------------------------------------------ |
+| `port`               | Yes      | The port that ROMarr's webUI will be running on. |
+| `disable_autoupdate` | Yes      | Disables watchtower for this container.          |
+
 #### qbittorrent
 
 | Variable Name        | Required | Description                                                                                                                                                                 |
@@ -639,6 +648,7 @@ Below is a list of all of the containers that are available to be enabled/disabl
 | `bookbounty`                 | For downloading ebooks that Readarr can't find                                                                                                                                                |
 | `bazarr`                     | Automatically downloads external subtitles for your movies, TV Shows, and Anime                                                                                                               |
 | `kapowarr`                   | For managing your comics                                                                                                                                                                      |
+| `romarr`                     | For finding, verifying, and organizing your game ROMs                                                                                                                                         |
 | `qbittorrent`                | Downloads torrents                                                                                                                                                                            |
 | `qbittorrent_porthelper`     | Used with the PIA VPN and qBittorrent to set the qBittorrent port used for incoming connection to the port that is forwarded by PIA                                                           |
 | `qbittorrent_managetorrents` | Used with qBittorrent to automatically send torrents that are slow/hanging to the bottom of the queue; then eventually removes them                                                           |

@@ -43,6 +43,10 @@ services:
       # Kapowarr
       - {{ kapowarr.port }}:5656
 {% endif %}
+{% if containers.romarr %}
+      # ROMarr
+      - {{ romarr.port }}:6868
+{% endif %}
 {% if containers.qbittorrent %}
       # qBittorrent
       - {{ qbittorrent.port }}:{{ qbittorrent.port }}
@@ -1057,6 +1061,55 @@ services:
 {% endif %}
 {% if containers.qbittorrent %}
       qbittorrent:
+        condition: service_started
+{% endif %}
+{% endif %}
+{% if containers.romarr %}
+  romarr:
+    image: ghcr.io/blizzhacker/romarr:latest
+    container_name: romarr
+    restart: unless-stopped
+    logging: *default-logging
+{% if romarr.disable_autoupdate %}
+    labels:
+      - "com.centurylinklabs.watchtower.enable=false"
+{% endif %}
+{% if containers.pia_vpn %}
+    network_mode: "service:vpn"
+{% endif %}
+    environment:
+      - PUID={{ puid }}
+      - PGID={{ pgid }}
+      - UMASK={{ umask }}
+      - TZ={{ timezone }}
+    volumes:
+      - ./romarr/config:/config
+      - /shares:/data
+{% if not containers.pia_vpn %}
+    ports:
+      - {{ romarr.port }}:6868
+{% endif %}
+    healthcheck:
+      test: ["CMD", "wget", "--spider", "--no-check-certificate", "-q", "http://{{ host_ip }}:{{ romarr.port }}/api/health"]
+      interval: {{ health_check.interval }}
+      timeout: {{ health_check.timeout }}
+      retries: {{ health_check.retries }}
+      start_period: {{ health_check.start_period }}
+    depends_on:
+{% if containers.pia_vpn %}
+      vpn:
+        condition: service_healthy
+{% endif %}
+{% if containers.prowlarr %}
+      prowlarr:
+        condition: service_started
+{% endif %}
+{% if containers.qbittorrent %}
+      qbittorrent:
+        condition: service_started
+{% endif %}
+{% if containers.sabnzbd %}
+      sabnzbd:
         condition: service_started
 {% endif %}
 {% endif %}
