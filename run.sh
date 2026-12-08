@@ -24,7 +24,7 @@ ansible-galaxy install -r requirements.yml
 
 # Install tmux if not already installed
 if ! command -v tmux &> /dev/null; then
-    if ! $APT_UDPDATED; then
+    if ! $APT_UPDATED; then
         sudo apt-get update
         APT_UPDATED=true
     fi
